@@ -24,7 +24,7 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     if (!isSupabaseConfigured) {
-      setError('Configura EXPO_PUBLIC_SUPABASE_URL y EXPO_PUBLIC_SUPABASE_ANON_KEY para continuar.');
+      setError('El inicio de sesión no está disponible ahora mismo. Sigue como invitado.');
       return;
     }
 
@@ -47,7 +47,7 @@ export default function LoginScreen() {
 
   const handleRegister = async () => {
     if (!isSupabaseConfigured) {
-      setError('Configura EXPO_PUBLIC_SUPABASE_URL y EXPO_PUBLIC_SUPABASE_ANON_KEY para continuar.');
+      setError('El inicio de sesión no está disponible ahora mismo. Sigue como invitado.');
       return;
     }
 
@@ -74,16 +74,15 @@ export default function LoginScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.container}>
         <View style={styles.card}>
-          <Text style={styles.title}>Bienvenido a NEURA Motivation</Text>
+          <Text style={styles.title}>Tu cuenta, si quieres</Text>
           <Text style={styles.subtitle}>
-            Inicia sesión para guardar favoritos, mantener tu progreso y sincronizar tu energía.
+            La app funciona sin cuenta. Iniciar sesión es opcional y tus frases se quedan en tu teléfono.
           </Text>
 
           {!isSupabaseConfigured ? (
             <View style={styles.notice}>
               <Text style={styles.noticeText}>
-                Falta configurar Supabase. Añade `EXPO_PUBLIC_SUPABASE_URL` y
-                `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+El inicio de sesión no está disponible ahora mismo. Puedes seguir como invitado sin problema.
               </Text>
             </View>
           ) : null}
@@ -124,6 +123,10 @@ export default function LoginScreen() {
 
           <TouchableOpacity style={styles.link} onPress={handleRegister} disabled={isLoading}>
             <Text style={styles.linkText}>Crear cuenta nueva</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.link} onPress={() => router.replace('/')}>
+            <Text style={styles.linkText}>Seguir como invitado</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>

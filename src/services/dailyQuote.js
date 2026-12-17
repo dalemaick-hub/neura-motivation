@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { generateQuote } from './ai';
+import { generateQuoteText } from './ai';
 
 const DAILY_QUOTE_KEY = 'dailyQuote';
 const DAILY_HISTORY_KEY = 'dailyQuoteHistory';
@@ -63,7 +63,7 @@ export async function getOrCreateTodaysQuote(categoryId = 'calma') {
 
   const history = await getDailyQuoteHistory();
   const exclusions = history.map((item) => item.text).slice(0, 12);
-  const quote = await generateQuote(categoryId, exclusions);
+  const quote = await generateQuoteText(categoryId, exclusions);
 
   return saveDailyQuote(quote, categoryId);
 }

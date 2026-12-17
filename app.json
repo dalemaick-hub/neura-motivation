@@ -1,25 +1,33 @@
 {
   "expo": {
-    "name": "neura-motivation",
+    "name": "NeuraMotivación",
     "slug": "neura-motivation",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/image/icon.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "neuramotivation",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dalemaick.neuramotivacion",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "NeuraMotivación te envía tu frase diaria a las 9:00 si activas el recordatorio."
+      }
     },
     "android": {
+      "package": "com.dalemaick.neuramotivacion",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0d0718",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["android.permission.POST_NOTIFICATIONS"]
     },
     "web": {
       "output": "static",
@@ -27,17 +35,22 @@
     },
     "plugins": [
       "expo-router",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#7b4bff",
+          "defaultChannel": "frase-diaria"
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/image/splash.png",
-          "imageWidth": 1284,
+          "image": "./assets/images/splash.png",
+          "imageWidth": 420,
           "resizeMode": "contain",
           "backgroundColor": "#0d0718",
-          "dark": {
-            "backgroundColor": "#0d0718"
-          }
+          "dark": { "backgroundColor": "#0d0718" }
         }
       ]
     ],

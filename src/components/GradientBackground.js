@@ -1,43 +1,40 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, View } from 'react-native';
+import { ImageBackground, StyleSheet, View } from 'react-native';
 
-export default function GradientBackground({ children }) {
+import { getCategory } from '../data/categories';
+
+// Fondo con la ilustración de la categoría (o gradiente NEURA por defecto).
+export default function GradientBackground({ children, categoryId }) {
+  const category = categoryId ? getCategory(categoryId) : null;
+  const content = (
+    <>
+      <View style={styles.overlay} />
+      <View style={styles.inner}>{children}</View>
+    </>
+  );
+  if (category?.image) {
+    return (
+      <ImageBackground source={category.image} style={styles.background} resizeMode="cover">
+        {content}
+      </ImageBackground>
+    );
+  }
   return (
     <LinearGradient
       colors={['#05030a', '#12081f', '#2e1450', '#7b4bff']}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.background}>
-      <View style={styles.orbTop} />
-      <View style={styles.orbBottom} />
-      {children}
+      <View style={styles.inner}>{children}</View>
     </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-    backgroundColor: '#05030a',
+  background: { flex: 1, backgroundColor: '#05030a' },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(5,3,12,0.45)',
   },
-  orbTop: {
-    position: 'absolute',
-    top: -80,
-    right: -50,
-    width: 220,
-    height: 220,
-    borderRadius: 999,
-    backgroundColor: 'rgba(173, 122, 255, 0.18)',
-  },
-  orbBottom: {
-    position: 'absolute',
-    bottom: -110,
-    left: -70,
-    width: 260,
-    height: 260,
-    borderRadius: 999,
-    backgroundColor: 'rgba(83, 214, 255, 0.12)',
-  },
+  inner: { flex: 1, padding: 20, justifyContent: 'center' },
 });

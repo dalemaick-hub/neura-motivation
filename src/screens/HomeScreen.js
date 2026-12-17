@@ -13,11 +13,11 @@ import {
 import GradientBackground from '../components/GradientBackground';
 import QuoteCard from '../components/QuoteCard';
 import { categories, getCategoryName } from '../data/categories';
-import { supabase } from '../lib/supabase';
-import { generateQuote } from '../services/ai';
+import { generateQuoteText } from '../services/ai';
 import { getOrCreateTodaysQuote } from '../services/dailyQuote';
 import { isFavoriteQuote, removeFavorite, saveFavorite } from '../services/favorites';
 import { getSelectedCategory } from '../services/preferences';
+import { shareQuote } from '../services/share';
 
 export default function HomeScreen() {
   const [quote, setQuote] = useState('Respira. Todo va a estar bien.');
@@ -56,7 +56,7 @@ export default function HomeScreen() {
 
   const handleGenerateQuote = async () => {
     setIsLoading(true);
-    const newQuote = await generateQuote(selectedCategory);
+    const newQuote = await generateQuoteText(selectedCategory);
     setQuote(newQuote);
     setIsFavorite(await isFavoriteQuote(newQuote));
     setIsLoading(false);
@@ -73,12 +73,9 @@ export default function HomeScreen() {
     setIsFavorite(true);
   };
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-  };
 
   return (
-    <GradientBackground>
+    <GradientBackground categoryId={selectedCategory}>
       <View style={styles.topRow}>
         <Pressable style={styles.miniButton} onPress={() => router.push('/explore')}>
           <Text style={styles.miniButtonText}>Categorías</Text>
@@ -93,20 +90,15 @@ export default function HomeScreen() {
 
       <View style={styles.hero}>
         <Text style={styles.eyebrow}>NEURA Motivation</Text>
-        <Text style={styles.heroTitle}>Tu impulso diario en formato claro, humano y guardable.</Text>
+        <Text style={styles.heroTitle}>Una frase honesta para hoy, parce.</Text>
       </View>
 
       <QuoteCard
         text={quote}
         categoryLabel={getCategoryName(currentCategory?.id)}
-        caption={dailyQuote ? 'Frase del día guardada y preparada para notificaciones únicas.' : 'Frases IA listas para enchufar con OpenAI o fallback local cuando falte la API key.'}
+        caption={dailyQuote ? 'Tu frase de hoy. Guárdala o compártela si te llegó.' : 'Una frase para hoy, sin ruido.'}
       />
 
-      <View style={styles.widgetNote}>
-        <Text style={styles.widgetNoteText}>
-          Widget diario preparado en la app: la frase del día se genera y queda lista para mostrarse en pantalla.
-        </Text>
-      </View>
 
       <View style={styles.actions}>
         <TouchableOpacity
@@ -120,6 +112,10 @@ export default function HomeScreen() {
           )}
         </TouchableOpacity>
 
+        <TouchableOpacity style={styles.button} onPress={() => shareQuote(quote, selectedCategory)}>
+          <Text style={styles.buttonText}>Compartir frase</Text>
+        </TouchableOpacity>
+
         <TouchableOpacity style={styles.button} onPress={handleFavoritePress}>
           <Text style={styles.buttonText}>
             {isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
@@ -127,19 +123,7 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.roadmapCard}>
-        <Text style={styles.roadmapTitle}>Siguiente fase</Text>
-        <Text style={styles.roadmapText}>
-          Premium con RevenueCat para categorías extra, más fondos y más generaciones IA.
-        </Text>
-        <Text style={styles.roadmapText}>
-          Widget diario preparado con vista previa en Ajustes; listo para integrarse como pantalla de inicio.
-        </Text>
-      </View>
 
-      <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut}>
-        <Text style={styles.signOutText}>Cerrar sesión</Text>
-      </TouchableOpacity>
     </GradientBackground>
   );
 }
@@ -213,48 +197,6 @@ const styles = StyleSheet.create({
     color: 'white',
     textAlign: 'center',
     fontSize: 18,
-    fontWeight: '600',
-  },
-  roadmapCard: {
-    marginTop: 18,
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 20,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    gap: 8,
-  },
-  roadmapTitle: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  roadmapText: {
-    color: 'rgba(255,255,255,0.72)',
-    lineHeight: 22,
-    fontSize: 15,
-  },
-  widgetNote: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    padding: 14,
-    borderRadius: 16,
-    marginBottom: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
-  },
-  widgetNoteText: {
-    color: 'rgba(255,255,255,0.76)',
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  signOutButton: {
-    marginTop: 16,
-    paddingVertical: 14,
-  },
-  signOutText: {
-    color: 'rgba(255,255,255,0.78)',
-    textAlign: 'center',
-    fontSize: 15,
     fontWeight: '600',
   },
 });

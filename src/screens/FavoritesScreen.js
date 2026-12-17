@@ -5,6 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import GradientBackground from '../components/GradientBackground';
 import { getCategoryName } from '../data/categories';
 import { getFavorites, removeFavorite } from '../services/favorites';
+import { shareQuote } from '../services/share';
 
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState([]);
@@ -55,6 +56,9 @@ export default function FavoritesScreen() {
               <Text style={styles.meta}>
                 Guardada {new Date(item.createdAt).toLocaleDateString('es-ES')}
               </Text>
+              <Pressable style={styles.removeButton} onPress={() => shareQuote(item.text, item.categoryId)}>
+                <Text style={styles.removeButtonText}>Compartir</Text>
+              </Pressable>
               <Pressable style={styles.removeButton} onPress={() => handleRemove(item.text)}>
                 <Text style={styles.removeButtonText}>Quitar de favoritos</Text>
               </Pressable>

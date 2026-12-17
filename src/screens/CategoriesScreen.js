@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 
@@ -42,11 +42,11 @@ export default function CategoriesScreen() {
         <Text style={styles.eyebrow}>Categorías</Text>
         <Text style={styles.title}>Elige una energía</Text>
         <Text style={styles.subtitle}>
-          Selecciona el tono de tus frases y vuelve a Home para generar una nueva con ese mood.
+          Elige cómo quieres que te hable hoy y vuelve a Inicio.
         </Text>
       </View>
 
-      <View style={styles.list}>
+      <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
         {categories.map((category) => {
           const isSelected = category.id === selectedCategory;
 
@@ -55,14 +55,18 @@ export default function CategoriesScreen() {
               key={category.id}
               onPress={() => handleSelectCategory(category.id)}
               style={[styles.categoryCard, isSelected && styles.categoryCardSelected]}>
+              <Image source={category.image} style={styles.categoryImage} />
+              <View style={styles.categoryTexts}>
               <Text style={styles.categoryName}>{category.name}</Text>
+              <Text style={styles.categoryDescription}>{category.description}</Text>
               <Text style={styles.categoryStatus}>
                 {isSelected ? 'Seleccionada' : 'Tocar para usar'}
               </Text>
+              </View>
             </Pressable>
           );
         })}
-      </View>
+      </ScrollView>
 
       <Pressable style={styles.secondaryButton} onPress={() => router.push('/favorites')}>
         <Text style={styles.secondaryButtonText}>Ver favoritos</Text>
@@ -98,9 +102,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   categoryCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
     backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: 18,
-    padding: 18,
+    padding: 14,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.12)',
   },
@@ -108,6 +115,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(123,75,255,0.35)',
     borderColor: 'rgba(255,255,255,0.28)',
   },
+  categoryImage: { width: 64, height: 80, borderRadius: 12 },
+  categoryTexts: { flex: 1 },
+  categoryDescription: { color: 'rgba(255,255,255,0.7)', fontSize: 14, marginBottom: 4 },
   categoryName: {
     color: '#fff',
     fontSize: 19,
